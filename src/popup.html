@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <h1>Portfolio Rebalancer</h1>
+    <div class="header-actions">
+      <button id="refreshBtn" title="Refresh portfolio data">Refresh</button>
+    </div>
+  </div>
+
+  <div class="profile-bar">
+    <select id="profileSelect"></select>
+    <button class="btn btn-sm btn-secondary" id="newProfileBtn">New</button>
+    <button class="btn btn-sm btn-secondary" id="deleteProfileBtn">Del</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="holdings">Holdings</button>
+    <button class="tab" data-tab="targets">Targets</button>
+    <button class="tab" data-tab="rebalance">Rebalance</button>
+  </div>
+
+  <div id="statusMsg" class="status" style="display:none;"></div>
+
+  <!-- Holdings Tab -->
+  <div id="tab-holdings" class="tab-content active">
+    <div class="summary" id="holdingsSummary"></div>
+    <table>
+      <thead>
+        <tr>
+          <th>Ticker</th>
+          <th>Shares</th>
+          <th>Price</th>
+          <th>Value</th>
+          <th>Weight</th>
+        </tr>
+      </thead>
+      <tbody id="holdingsBody"></tbody>
+    </table>
+  </div>
+
+  <!-- Targets Tab -->
+  <div id="tab-targets" class="tab-content">
+    <div id="totalAllocation" class="total-allocation ok">Total: 0%</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Ticker</th>
+          <th>Current %</th>
+          <th>Target %</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="targetsBody"></tbody>
+    </table>
+    <div class="add-ticker-row">
+      <input type="text" id="newTickerInput" placeholder="Add ticker (e.g. AAPL)">
+      <button class="btn btn-sm btn-primary" id="addTickerBtn">Add</button>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" id="saveTargetsBtn">Save Targets</button>
+      <button class="btn btn-secondary" id="equalWeightBtn">Equal Weight</button>
+    </div>
+  </div>
+
+  <!-- Rebalance Tab -->
+  <div id="tab-rebalance" class="tab-content">
+    <div class="mode-toggle">
+      <button class="active" data-mode="full">Full Rebalance</button>
+      <button data-mode="newMoney">New Money Only</button>
+    </div>
+    <div id="newMoneyInput" style="display:none; margin-bottom:12px;">
+      <label>Amount to invest: $
+        <input type="number" id="newMoneyAmount" min="0" step="0.01" value="0" style="width:100px;">
+      </label>
+    </div>
+    <div id="rebalanceSummary" class="summary"></div>
+    <table>
+      <thead>
+        <tr>
+          <th>Ticker</th>
+          <th>Action</th>
+          <th>Shares</th>
+          <th>Amount</th>
+          <th>Current %</th>
+          <th>Target %</th>
+        </tr>
+      </thead>
+      <tbody id="rebalanceBody"></tbody>
+    </table>
+    <div class="btn-group">
+      <button class="btn btn-primary" id="calculateBtn">Calculate</button>
+    </div>
+  </div>
+
+  <script src="utils.js"></script>
+  <script src="storage.js"></script>
+  <script src="rebalance.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

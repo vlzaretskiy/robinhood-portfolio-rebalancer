@@ -1,0 +1,432 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 480px;
+  min-height: 300px;
+  max-height: 600px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  color: #1a1a2e;
+  background: #fafbfc;
+  overflow-y: auto;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #00c805;
+  color: white;
+}
+
+.header h1 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.header-actions button {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.header-actions button:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid #e1e4e8;
+  background: #fff;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: #666;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+}
+
+.tab:hover {
+  color: #333;
+  background: #f6f8fa;
+}
+
+.tab.active {
+  color: #00c805;
+  border-bottom-color: #00c805;
+}
+
+/* Content areas */
+.tab-content {
+  display: none;
+  padding: 12px 16px;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* Status messages */
+.status {
+  padding: 16px;
+  text-align: center;
+  color: #666;
+}
+
+.status.error {
+  color: #d73a49;
+}
+
+.status.info {
+  color: #888;
+  font-size: 12px;
+  padding: 8px 16px;
+}
+
+/* Summary bar */
+.summary {
+  display: flex;
+  gap: 16px;
+  padding: 10px 0;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.summary-item {
+  text-align: center;
+}
+
+.summary-item .label {
+  font-size: 11px;
+  color: #888;
+  text-transform: uppercase;
+}
+
+.summary-item .value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  padding: 6px 8px;
+  border-bottom: 1px solid #e1e4e8;
+}
+
+td {
+  padding: 8px;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: middle;
+}
+
+tr:hover {
+  background: #f6f8fa;
+}
+
+.ticker {
+  font-weight: 600;
+}
+
+.ticker.excluded {
+  color: #999;
+  text-decoration: line-through;
+}
+
+.excluded-row {
+  opacity: 0.6;
+}
+
+.excluded-row td {
+  background: #f9f9f9;
+}
+
+.type-badge {
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin-left: 4px;
+  font-weight: 500;
+}
+
+.type-badge.crypto {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.type-badge.stock {
+  background: #d4edda;
+  color: #155724;
+}
+
+/* Target input */
+.target-input {
+  width: 60px;
+  padding: 4px 6px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 13px;
+  text-align: right;
+}
+
+.target-input:focus {
+  outline: none;
+  border-color: #00c805;
+  box-shadow: 0 0 0 2px rgba(0, 200, 5, 0.15);
+}
+
+.target-input.warning {
+  border-color: #e36209;
+}
+
+/* Allocation bar */
+.alloc-bar-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.alloc-bar {
+  flex: 1;
+  height: 6px;
+  background: #eee;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.alloc-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.2s;
+}
+
+.alloc-bar-fill.current {
+  background: #0366d6;
+}
+
+.alloc-bar-fill.target {
+  background: #00c805;
+}
+
+/* Total allocation indicator */
+.total-allocation {
+  padding: 8px 12px;
+  margin: 8px 0;
+  border-radius: 6px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.total-allocation.ok {
+  background: #d4edda;
+  color: #155724;
+}
+
+.total-allocation.over {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.total-allocation.under {
+  background: #fff3cd;
+  color: #856404;
+}
+
+/* Trades table */
+.trade-buy {
+  color: #00c805;
+  font-weight: 600;
+}
+
+.trade-sell {
+  color: #d73a49;
+  font-weight: 600;
+}
+
+/* Buttons */
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-primary {
+  background: #00c805;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #00a804;
+}
+
+.btn-secondary {
+  background: #e1e4e8;
+  color: #333;
+}
+
+.btn-secondary:hover {
+  background: #d1d5da;
+}
+
+.btn-sm {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.btn-exclude {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.btn-exclude:hover {
+  background: #ffe69c;
+}
+
+.btn-include {
+  background: #d4edda;
+  color: #155724;
+}
+
+.btn-include:hover {
+  background: #b7dfbf;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.actions-cell {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.target-input:disabled {
+  background: #f0f0f0;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.btn-group {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Mode toggle */
+.mode-toggle {
+  display: flex;
+  background: #e1e4e8;
+  border-radius: 6px;
+  padding: 2px;
+  margin-bottom: 12px;
+}
+
+.mode-toggle button {
+  flex: 1;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  color: #666;
+  transition: all 0.15s;
+}
+
+.mode-toggle button.active {
+  background: white;
+  color: #1a1a2e;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Profile selector */
+.profile-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #fff;
+  border-bottom: 1px solid #e1e4e8;
+}
+
+.profile-bar select {
+  flex: 1;
+  padding: 4px 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+/* New ticker row */
+.add-ticker-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.add-ticker-row input {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.add-ticker-row input:focus {
+  outline: none;
+  border-color: #00c805;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 32px 16px;
+  color: #888;
+}
+
+.empty-state p {
+  margin-top: 8px;
+  font-size: 12px;
+}

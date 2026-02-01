@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Robinhood Portfolio Rebalancer",
+  "version": "1.0.0",
+  "description": "Read your Robinhood portfolio and calculate trades needed to rebalance to target allocations.",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "host_permissions": ["*://*.robinhood.com/*"],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.robinhood.com/*"],
+      "js": ["src/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
